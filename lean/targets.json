@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-221527-D75E-ExactMaximumForArithmeticProgressionIntersections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4",
+      "source": {
+        "revision": "6a45c6ef8502f3fec8d6f63fc62713e123614d75",
+        "path": "README.md",
+        "sha256": "9ff0c39b201f53a491c90c45bdfd20e37b47c3871372f7e6bac139cd09c8473c",
+        "authors": [
+          "Zhanfu Yang"
+        ],
+        "locator": "arXiv 2607.23004, version 1, abstract on page 1 and Conjecture 1.3 on page 2, referring to the lower bound of Theorem 1.2.",
+        "prior_credit": "Tibor Szabó asked for the exact maximum and supplied the construction that attains the conjectured size for each positive ground-set size. Zhanfu Yang proposed the all-sizes equality and proved the maximum for families with a common element. Yang and Alp Albayrak established small cases by exhaustive search. Li Xiang’s development states and proves the equality for sizes of at least 699."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$, does the maximum size $t(N)$ of a legal family on $[N]=\\{1,\\ldots,N\\}$ satisfy the following equality?\n\n$$\nt(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor\n$$\n\nThe equality requires both a legal family of the displayed size and an upper bound of that size for every legal family.",
+          "title": "The exact maximum for arithmetic progression intersections in Erdős Problem 272",
+          "value": "The formalization makes the proposed maximum precise for every positive ground-set size. It states both the attaining construction and the universal upper bound as one proposition with a verifiable proof or disproof."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，底集 $[N]=\\{1,\\ldots,N\\}$ 上合法集族的最大基数 $t(N)$ 是否满足下列等式？\n\n$$\nt(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor\n$$\n\n这个等式要求存在一个达到所示基数的合法集族，同时要求每个合法集族的基数都不超过这个数。",
+          "title": "Erdős 第 272 题中等差数列交集集族的精确最大规模",
+          "value": "该命题在每个正整数规模上明确指定猜想的最大基数，并同时要求存在达到该数的合法集族以及所有合法集族的基数上界，可据此直接验证证明或否证。"
+        }
+      }
+    }
+  }
 }
