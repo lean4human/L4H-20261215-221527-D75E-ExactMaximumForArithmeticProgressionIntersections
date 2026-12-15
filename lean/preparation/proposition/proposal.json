@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$, does the maximum size $t(N)$ of a legal family on $[N]=\\{1,\\ldots,N\\}$ satisfy the following equality?",
+      "id": "positive-size",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal family $\\mathcal F$ consists of distinct subsets of $[N]$.",
+      "id": "distinct-ground-subsets",
+      "lean_fragment": "def erdos272LegalFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=\n  (∀ A ∈ F, A ⊆ Finset.Icc 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any distinct members $A,B\\in\\mathcal F$, the intersection $A\\cap B$ must be a nonempty arithmetic progression.",
+      "id": "pairwise-intersections",
+      "lean_fragment": "(∀ A ∈ F, ∀ B ∈ F, A ≠ B → erdos272NonemptyArithmeticProgression (A ∩ B))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a progression is a set $\\{a+jd:0\\le j<\\ell\\}$ with integer $a$, positive integers $d$ and $\\ell$, and integer index $j$. Singletons and two-element sets count as arithmetic progressions.",
+      "id": "progression-terms",
+      "lean_fragment": "def erdos272NonemptyArithmeticProgression (S : Finset ℕ) : Prop :=\n  ∃ a d length : ℕ, 0 < d ∧ 0 < length ∧\n    S = (Finset.range length).image (fun j => a + j * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor",
+      "id": "extremal-formula",
+      "lean_fragment": "let bound := Nat.choose n 2 + 1 + (n - 1) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a legal family of the displayed size",
+      "id": "attaining-family",
+      "lean_fragment": "(∃ F : Finset (Finset ℕ), erdos272LegalFamily n F ∧ F.card = bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an upper bound of that size for every legal family.",
+      "id": "universal-upper-bound",
+      "lean_fragment": "(∀ F : Finset (Finset ℕ), erdos272LegalFamily n F → F.card ≤ bound)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2759747f9639317bd021f744cc6c05ccf564ba8b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses Yang's formula as an existence claim and a universal upper bound at each positive N. It permits all families of distinct subsets with the specified pairwise intersections, including families with no element common to all members.",
+      "credit": "Tibor Szabó asked for the exact maximum and gave the attaining construction. Zhanfu Yang formulated Conjecture 1.3 in arXiv:2607.23004v1, found the unrestricted maxima for sizes 3 through 12, and proved the exact maximum among families with a common element at every positive size. Alp Albayrak proved that the maximum at size 13 equals 82 and found the maxima without a common element for ground-set sizes three through thirteen by exhaustive search. Li Xiang's pinned 13 December and 15 December Lean snapshots prove the unrestricted equality for N at least 2300 and 699, respectively. The paper at the latter commit gives the result for N at least 736.",
+      "motivation": "Erdős Problem 272 asks how many distinct subsets of the first N positive integers can have nonempty arithmetic-progression intersections for every pair of distinct members. Szabó's construction gives a candidate maximum at every positive N, and Yang conjectures that the construction is optimal throughout this range.",
+      "statement": "For every positive integer $N$, does the maximum size $t(N)$ of a legal family on $[N]=\\{1,\\ldots,N\\}$ satisfy the following equality?\n\n$$\nt(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor\n$$\n\nThe equality requires both a legal family of the displayed size and an upper bound of that size for every legal family.",
+      "title": "The exact maximum for arithmetic progression intersections in Erdős Problem 272"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数规模同时断言存在达到公式值的合法集族，以及该值是所有合法集族的上界。合法性只要求互异子集满足指定的两两交集条件，允许无公共元素的集族。",
+      "credit": "Tibor Szabó 提出求精确最大值并给出达到候选值的构造。Zhanfu Yang 在 arXiv:2607.23004v1 提出猜想 1.3，求出规模 3 至 12 的全体合法集族的最大值，并在每个正整数规模上证明有公共元素的集族的精确最大值。Alp Albayrak 通过穷举证明规模 13 的最大基数为 82，并求出规模 3 至 13 时无公共元素集族的最大基数。Li Xiang 的 12 月 13 日和 15 日固定 Lean 版本分别从规模 2300 和 699 起证明全体合法集族的精确值，后一提交中的论文覆盖规模至少为 736 的情形。",
+      "motivation": "Erdős 第 272 题询问，从前 N 个正整数的子集中最多能选出多少个互异成员，使任意两个不同成员的交集都是非空等差数列的项集。Szabó 的构造在每个正整数规模给出候选值，Yang 猜想该构造在整个范围内都达到最大规模。",
+      "statement": "对每个正整数 $N$，底集 $[N]=\\{1,\\ldots,N\\}$ 上合法集族的最大基数 $t(N)$ 是否满足下列等式？\n\n$$\nt(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor\n$$\n\n这个等式要求存在一个达到所示基数的合法集族，同时要求每个合法集族的基数都不超过这个数。",
+      "title": "Erdős 第 272 题中等差数列交集集族的精确最大规模"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-221527-D75E-ExactMaximumForArithmeticProgressionIntersections",
+  "review_scope": {
+    "boundary_cases": "N=1 时 B(1)=1，{{1}} 达到该值，两种不同子集只能是 ∅ 和 {1}，其交集为空。N=2 时 B(2)=2，{{1},{1,2}} 达到该值，任意三元族都含 ∅ 或同时含 {1} 和 {2}，因此有一对空交。单点和两点交集分别可用 1 项和 2 项表示。",
+    "correspondence": {
+      "conclusion": "令 B(N)=C(N,2)+1+⌊(N−1)/4⌋。对每个 N≥1，存在合法集族 F 使 |F|=B(N)，且对任意合法集族 G 有 |G|≤B(N)。",
+      "correspondence": "有限底集的幂集是有限的，集族空间也有限，且存在合法单成员族。因此最大值有见证，最大值等于 B(N) 蕴含两个合取分支。反过来，见证给出最大值至少为 B(N)，普遍不等式给出至多为 B(N)。",
+      "definitions": "底集是从 1 到 N 的整数闭区间。集族由互异子集组成，每对不同成员的交集是可按正公差列出的非空有限项集。t(N) 是这类集族的最大基数。",
+      "hypotheses": "N 为任意正整数。成员均为底集子集，且两两交集条件只用于不同成员。合法性允许无全族公共元素的集族。",
+      "reviewer": "site-review-Qfb-f3iJvsXRy-zp0bdrAZGLVvWC-pdI8zX0xTy1_TM",
+      "scope": "目标是 Yang 的全部正整数规模精确公式。冻结出处给出全部正整数规模下界和有公共元素时的精确值。全体合法集族的上界由手算、Yang、Albayrak 和 Li 的所列结果覆盖 1 至 13 及 699 以上。冻结证据对 14 至 698 保留待证。",
+      "source_statement": "Yang 的 arXiv:2607.23004v1 第 1 页摘要定义 t(N) 并写出所猜等式，第 2 页猜想 1.3 的原句是 “Equality holds in Theorem 1.2 for every N ≥ 1.” 定理 1.2 给出 Szabó 构造产生的下界。"
+    },
+    "dependencies": "冻结 Lean 目标使用 Mathlib 的自然数组合数、自然数除法、Finset 区间和像、交集及基数。Szabó 构造与 Yang 的定理 1.2 给出下界。Albayrak 的定理 1.2 和 Li 的固定声明提供各自适用规模的全体上界。",
+    "domains": "Finset.Icc 1 n 是自然数中的闭区间。Finset (Finset ℕ) 表示无重复有限族，所有成员都落在有限底集内。项集首项是交集最小值，因而可用自然数表示。公差和项数为正自然数，Finset.range 从零起且末端不含项数。",
+    "nonvacuity": "任意 N≥1 时 {{1}} 是合法集族。N≥2 时 {{1},{1,2}} 是带真实交集检验的合法族。Albayrak 在 N=3 的四成员示例显示，允许无公共元素仍能得到最大集族。Szabó 的分规模构造提供所有正整数 N 的 B(N) 见证。",
+    "preparer": "site-publication-2759747f9639317bd021f744cc6c05ccf564ba8b",
+    "reviewer": "site-review-Qfb-f3iJvsXRy-zp0bdrAZGLVvWC-pdI8zX0xTy1_TM",
+    "source_sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
+    "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhanfu Yang"
+    ],
+    "locator": "arXiv 2607.23004, version 1, abstract on page 1 and Conjecture 1.3 on page 2, referring to the lower bound of Theorem 1.2.",
+    "path": "README.md",
+    "prior_credit": "Tibor Szabó asked for the exact maximum and supplied the construction that attains the conjectured size for each positive ground-set size. Zhanfu Yang proposed the all-sizes equality and proved the maximum for families with a common element. Yang and Alp Albayrak established small cases by exhaustive search. Li Xiang’s development states and proves the equality for sizes of at least 699.",
+    "revision": "2759747f9639317bd021f744cc6c05ccf564ba8b",
+    "sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e"
+  },
+  "source_digest": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
+  "sources": {
+    "README.md": {
+      "sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos272NonemptyArithmeticProgression (S : Finset ℕ) : Prop :=\n  ∃ a d length : ℕ, 0 < d ∧ 0 < length ∧\n    S = (Finset.range length).image (fun j => a + j * d)\n\ndef erdos272LegalFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=\n  (∀ A ∈ F, A ⊆ Finset.Icc 1 n) ∧\n    (∀ A ∈ F, ∀ B ∈ F, A ≠ B → erdos272NonemptyArithmeticProgression (A ∩ B))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let bound := Nat.choose n 2 + 1 + (n - 1) / 4\n    (∃ F : Finset (Finset ℕ), erdos272LegalFamily n F ∧ F.card = bound) ∧\n      (∀ F : Finset (Finset ℕ), erdos272LegalFamily n F → F.card ≤ bound)\n",
+    "state": "preparing",
+    "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4"
+  },
+  "target_id": "proposition"
+}
