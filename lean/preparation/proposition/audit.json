@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 是首个被约束的规模，n=2 也直接纳入。n=0 时蕴涵前件为假。",
+      "clause": "positive-size",
+      "conclusion": "每个满足正性的 n 都产生一个独立的精确极值断言，涉及达到值和全体上界。",
+      "definitions": "原文的 N 是底集 [N] 的元素个数，Lean 中 n 是同一个计数参数。",
+      "dependencies": "ℕ 的序将 1 ≤ n 与正整数规模对应，有限底集的定义用同一个 n 作上端点。",
+      "hypotheses": "1 ≤ n 是规模的唯一全局假设。成员的条件在合法性谓词内给出。",
+      "nonvacuity": "n=1、2 和任意更大整数均满足前件，且 {{1}} 对每个正 n 都合法。",
+      "quantifiers": "外层逐个量化所有自然数 n，正性蕴涵把断言的有效范围限定为全部正整数。",
+      "scope_and_credit": "Yang v1 猜想 1.3 明写 every N ≥ 1，小规模定理和 Li 的大规模上界都有额外范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=1 时只有 ∅ 和 {1} 两种底集子集，同时选择二者会在配对条件处失败。",
+      "clause": "distinct-ground-subsets",
+      "conclusion": "F 的基数只数不同的底集子集。原文互异的列表可视为这样的无序集族，反之可重新枚举。",
+      "definitions": "Finset (Finset ℕ) 的外层去重使每个子集只计一次，Icc 1 n 两端都包含。",
+      "dependencies": "Finset 的成员关系和基数按无重复元素计算，Icc 1 n 实现 {1,…,n}。",
+      "hypotheses": "A ∈ F 触发 A ⊆ Icc 1 n，成员可取任意满足该条件的子集。",
+      "nonvacuity": "每个正整数规模中，{{1}} 都有一个符合底集约束的成员。",
+      "quantifiers": "对 F 的每个成员 A 都施加底集约束，F 本身遍历所有有限的子集家族。",
+      "scope_and_credit": "Yang v1 第 1 页摘要与引言均允许底集的互异任意子集，成员条件由其配对关系另外检验。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "成员数至多为一时无不同对。n=2 的 {1} 和 {2} 形成一对空交，不能同属合法族。",
+      "clause": "pairwise-intersections",
+      "conclusion": "每个不同成员对的交集有正项数并可用正公差枚举，因而空交会违反合法性。",
+      "definitions": "A ∩ B 是同时在 A 和 B 中的元素集合，等差条件适用于这一交集。",
+      "dependencies": "Finset 交集刻画普通集合交，erdos272NonemptyArithmeticProgression 以正长度保证非空。",
+      "hypotheses": "A 与 B 都必须属于 F，且须满足 A ≠ B，自交处无需检查。",
+      "nonvacuity": "在 n≥2 时，{1} 与 {1,2} 确有单点交集。n=3 的三对二元集彼此相交而没有全族公共点。",
+      "quantifiers": "对 F 中任意 A、B 逐对检查，两种排列得到同一个交集。",
+      "scope_and_credit": "Yang v1 摘要和 Erdős Problems 第 272 题都施加两两非空等差交，Yang 的公共元素定理另外约束全族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点用 length=1 和任意正公差，两点用 length=2 和两数之差。空集无法含有指标零对应的首项。",
+      "clause": "progression-terms",
+      "conclusion": "谓词恰识别底集内非空的有限等差项集。倒序等差列可反向为正公差的升序表示。",
+      "definitions": "Finset.range length 的像正是项集 {a, a+d,…,a+(length−1)d}，全项集合按等号对应。",
+      "dependencies": "range 包含 0 且排除右端点。公差为正使相邻项严格递增，image 因此保留每一项。",
+      "hypotheses": "d 与 length 严格为正。交集位于 1 至 n，因此首项 a 可以取其最小值并用自然数表示。",
+      "nonvacuity": "例如 {1}、{1,3} 和 {1,3,5} 分别可用长度 1、2、3 及正公差生成。",
+      "quantifiers": "对给定交集 S 存在首项、公差与长度，取遍从零到长度前一位的全部自然数指标。",
+      "scope_and_credit": "Yang v1 引言明确承认单点和双点项集。Albayrak v1 第 1 页明确写出 d≥1 且 k≥1 的同一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1、2、4、5、13 时公式值依次为 1、2、7、12、82，向下取整项首次在 n=5 增加。",
+      "clause": "extremal-formula",
+      "conclusion": "所猜值由二项系数、常数 1 和 ⌊(n−1)/4⌋ 三项相加构成。",
+      "definitions": "Nat.choose n 2 对应二项系数，除以 4 的自然数除法给出下取整。",
+      "dependencies": "Mathlib 的 Nat.choose 与 Lean 的自然数除法分别解释组合数和下取整，n 的正性处理减法。",
+      "hypotheses": "在 1 ≤ n 下，自然数减法 n−1 与普通整数减法一致，除法的分子非负。",
+      "nonvacuity": "该值随规模变化，其中 n=13 的 82 可由 Albayrak 的 82 成员示例达到。",
+      "quantifiers": "每个正 n 的公式值由同一个自然数表达式单独确定，存在和全称分支共同使用它。",
+      "scope_and_credit": "Szabó 第 5 节构造 C 给出该值。Yang v1 的定理 1.2 复述下界，猜想 1.3 主张等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 可选 {{1}}，n=2 可选 {{1},{1,2}}，其基数分别为 1 和 2。",
+      "clause": "attaining-family",
+      "conclusion": "存在达到 B(n) 的合法族，故 t(n)≥B(n)，即精确最大值断言的达到方向。",
+      "definitions": "F.card 是合法集族中互异成员的个数，bound 是当前 n 对应的猜想值。",
+      "dependencies": "Szabó 构造 C 及 Yang 定理 1.2 和第 2 节给出达到值，Lean 中存在量词连同基数等式表达见证。",
+      "hypotheses": "同一个见证 F 既要是底集上的合法族，也必须具有公式指定的精确基数。",
+      "nonvacuity": "Szabó 的构造从所有含中心且至多三点的集合出发，每个允许公差净增一个成员，产生所有正 n 的见证。",
+      "quantifiers": "对每个给定的正 n 存在一个集族 F，见证可随 n 改变。",
+      "scope_and_credit": "达到方向归功 Szabó。Li 两个快照中的 lower_bound 也以所有 n≥1 陈述该值是下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 任何两元族有空交。n=2 任取三个不同子集会包含 ∅，或同时包含两个不相交的单点集。",
+      "clause": "universal-upper-bound",
+      "conclusion": "每个合法族满足 |F|≤B(n)。与存在基数等于 B(n) 的合法族合取后得到 t(n)=B(n)。",
+      "definitions": "全称分支重用同一底集、配对交集谓词和 B(n)，上界是非严格的 ≤。",
+      "dependencies": "Yang 的定理 1.1 给出 n=3 至 12，Albayrak 的定理 1.2 给出 n=13。Li 两个固定声明的 upper_bound 分别要求 n≥2300 和 n≥699。",
+      "hypotheses": "仅需 erdos272LegalFamily n F。即使全族公共交集为空，只要两两交集合法也受上界约束。",
+      "nonvacuity": "n=3 的 {{1,2},{1,3},{2,3},{1,2,3}} 合法且无公共点，基数 4 正好使上界取等。",
+      "quantifiers": "对每个正 n 和任意 F，只要 F 合法就施加基数上界，涵盖所有可能见证。",
+      "scope_and_credit": "Yang 的定理 1.4 对有公共元素的合法族给出全部正整数规模上界。冻结引文在 14≤n≤698 未提供全体合法族的上界，故全称断言仍属 Yang 的猜想。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81f510180b7b6c3db89d523605c8f74cf32e6b941a7bf7fe945f67b82b872cf1",
+  "repository": "lean4human/L4H-20261215-221527-D75E-ExactMaximumForArithmeticProgressionIntersections",
+  "reviewer_operation": "site-review-Qfb-f3iJvsXRy-zp0bdrAZGLVvWC-pdI8zX0xTy1_TM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "以 Yang 的 arXiv:2607.23004v1 第 1 页摘要及引言和第 2 页定理 1.2、猜想 1.3 为准。猜想原句是 “Equality holds in Theorem 1.2 for every N ≥ 1.” 底集、互异成员、非空等差交及全部正整数规模均在目标中逐项出现。因合法族的空间有限且有成员数为一的合法族，最大值存在。最大值等于 B(N) 当且仅当有族取到 B(N) 且所有合法族的基数至多为 B(N)。两两条件使空集至多出现在单成员族，对每个正整数规模已有非空子集组成的单成员族，故与 Albayrak 采用非空成员及非空族的约定有相同最大值。Szabó 作者稿第 21 页构造 C 达到 B(N)，第 21 至 22 页提出求精确值。Yang 的定理 1.1 和 1.4 分别覆盖全体合法族的 N=3 至 12 和有公共元素的集族的全部正 N。Albayrak v1 第 2 页定理 1.2 给出 t(13)=82，定理 1.3 给出 N=3 至 13 无公共元素时的最大值 C(N,2)+1。管理引文固定的 Li Xiang 两个 PublicResults.lean 在第 64 至 74 行分别给出 N≥2300 和 N≥699 的全体上界、极值和达到族。其整数区间上的正模数同余类是同一非空等差项集，合法性同样只比较不同成员。较新提交的论文覆盖 N≥736。这些上界连同 N=1,2 的直接检验仍留下 14≤N≤698 的全体上界。因此部分结果为背景引文，原始猜想保留 original-conjecture。",
+  "source_digest": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
+  "target_id": "proposition"
+}
