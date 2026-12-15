@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4",
       "source": {
-        "revision": "6a45c6ef8502f3fec8d6f63fc62713e123614d75",
+        "revision": "2759747f9639317bd021f744cc6c05ccf564ba8b",
         "path": "README.md",
-        "sha256": "9ff0c39b201f53a491c90c45bdfd20e37b47c3871372f7e6bac139cd09c8473c",
+        "sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
         "authors": [
           "Zhanfu Yang"
         ],
