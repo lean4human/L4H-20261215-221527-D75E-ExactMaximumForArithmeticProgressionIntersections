@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4",
-      "source": {
-        "revision": "2759747f9639317bd021f744cc6c05ccf564ba8b",
-        "path": "README.md",
-        "sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
-        "authors": [
-          "Zhanfu Yang"
-        ],
-        "locator": "arXiv 2607.23004, version 1, abstract on page 1 and Conjecture 1.3 on page 2, referring to the lower bound of Theorem 1.2.",
-        "prior_credit": "Tibor Szabó asked for the exact maximum and supplied the construction that attains the conjectured size for each positive ground-set size. Zhanfu Yang proposed the all-sizes equality and proved the maximum for families with a common element. Yang and Alp Albayrak established small cases by exhaustive search. Li Xiang’s development states and proves the equality for sizes of at least 699."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $N$, does the maximum size $t(N)$ of a legal family on $[N]=\\{1,\\ldots,N\\}$ satisfy the following equality?\n\n$$\nt(N)=\\binom{N}{2}+1+\\left\\lfloor\\frac{N-1}{4}\\right\\rfloor\n$$\n\nThe equality requires both a legal family of the displayed size and an upper bound of that size for every legal family.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 272 题中等差数列交集集族的精确最大规模",
           "value": "该命题在每个正整数规模上明确指定猜想的最大基数，并同时要求存在达到该数的合法集族以及所有合法集族的基数上界，可据此直接验证证明或否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=1 时 B(1)=1，{{1}} 达到该值，两种不同子集只能是 ∅ 和 {1}，其交集为空。N=2 时 B(2)=2，{{1},{1,2}} 达到该值，任意三元族都含 ∅ 或同时含 {1} 和 {2}，因此有一对空交。单点和两点交集分别可用 1 项和 2 项表示。",
+        "correspondence": {
+          "conclusion": "令 B(N)=C(N,2)+1+⌊(N−1)/4⌋。对每个 N≥1，存在合法集族 F 使 |F|=B(N)，且对任意合法集族 G 有 |G|≤B(N)。",
+          "correspondence": "有限底集的幂集是有限的，集族空间也有限，且存在合法单成员族。因此最大值有见证，最大值等于 B(N) 蕴含两个合取分支。反过来，见证给出最大值至少为 B(N)，普遍不等式给出至多为 B(N)。",
+          "definitions": "底集是从 1 到 N 的整数闭区间。集族由互异子集组成，每对不同成员的交集是可按正公差列出的非空有限项集。t(N) 是这类集族的最大基数。",
+          "hypotheses": "N 为任意正整数。成员均为底集子集，且两两交集条件只用于不同成员。合法性允许无全族公共元素的集族。",
+          "reviewer": "site-review-Qfb-f3iJvsXRy-zp0bdrAZGLVvWC-pdI8zX0xTy1_TM",
+          "scope": "目标是 Yang 的全部正整数规模精确公式。冻结出处给出全部正整数规模下界和有公共元素时的精确值。全体合法集族的上界由手算、Yang、Albayrak 和 Li 的所列结果覆盖 1 至 13 及 699 以上。冻结证据对 14 至 698 保留待证。",
+          "source_statement": "Yang 的 arXiv:2607.23004v1 第 1 页摘要定义 t(N) 并写出所猜等式，第 2 页猜想 1.3 的原句是 “Equality holds in Theorem 1.2 for every N ≥ 1.” 定理 1.2 给出 Szabó 构造产生的下界。"
+        },
+        "dependencies": "冻结 Lean 目标使用 Mathlib 的自然数组合数、自然数除法、Finset 区间和像、交集及基数。Szabó 构造与 Yang 的定理 1.2 给出下界。Albayrak 的定理 1.2 和 Li 的固定声明提供各自适用规模的全体上界。",
+        "domains": "Finset.Icc 1 n 是自然数中的闭区间。Finset (Finset ℕ) 表示无重复有限族，所有成员都落在有限底集内。项集首项是交集最小值，因而可用自然数表示。公差和项数为正自然数，Finset.range 从零起且末端不含项数。",
+        "evidence": {
+          "audit_sha256": "7f3ba01d80baee6a853314503ed21e0a4e917427acdbb58a31575058cea78a95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81f510180b7b6c3db89d523605c8f74cf32e6b941a7bf7fe945f67b82b872cf1"
+        },
+        "nonvacuity": "任意 N≥1 时 {{1}} 是合法集族。N≥2 时 {{1},{1,2}} 是带真实交集检验的合法族。Albayrak 在 N=3 的四成员示例显示，允许无公共元素仍能得到最大集族。Szabó 的分规模构造提供所有正整数 N 的 B(N) 见证。",
+        "preparer": "site-publication-2759747f9639317bd021f744cc6c05ccf564ba8b",
+        "reviewer": "site-review-Qfb-f3iJvsXRy-zp0bdrAZGLVvWC-pdI8zX0xTy1_TM",
+        "source_sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e",
+        "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4"
+      },
+      "source": {
+        "authors": [
+          "Zhanfu Yang"
+        ],
+        "locator": "arXiv 2607.23004, version 1, abstract on page 1 and Conjecture 1.3 on page 2, referring to the lower bound of Theorem 1.2.",
+        "path": "README.md",
+        "prior_credit": "Tibor Szabó asked for the exact maximum and supplied the construction that attains the conjectured size for each positive ground-set size. Zhanfu Yang proposed the all-sizes equality and proved the maximum for families with a common element. Yang and Alp Albayrak established small cases by exhaustive search. Li Xiang’s development states and proves the equality for sizes of at least 699.",
+        "revision": "2759747f9639317bd021f744cc6c05ccf564ba8b",
+        "sha256": "ca4f02378f028e9f3abe9a85667f0f6118e170fbde90615f5cb8794c357c985e"
+      },
+      "state": "ready",
+      "target_digest": "e92a8f7034db35667864746fcdcbc46cc44512028660c0b087c2c591edec76c4"
     }
   }
 }
